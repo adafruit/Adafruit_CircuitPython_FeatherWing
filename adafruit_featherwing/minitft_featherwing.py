@@ -15,11 +15,13 @@ Helper for using the `Mini Color TFT with Joystick FeatherWing
 __version__ = "0.0.0+auto.0"
 __repo__ = "https://github.com/adafruit/Adafruit_CircuitPython_FeatherWing.git"
 
+import sys
 from collections import namedtuple
 
 import board
 import displayio
 import fourwire
+import supervisor
 from adafruit_seesaw.pwmout import PWMOut
 from adafruit_seesaw.seesaw import Seesaw
 from adafruit_st7735r import ST7735R
@@ -69,7 +71,12 @@ class MiniTFTFeatherWing:
         cs_pin: Optional[Pin] = None,
         dc_pin: Optional[Pin] = None,
     ):
-        displayio.release_displays()
+        # Release any display and its resources kept from an earlier run.
+        if sys.implementation.version[0] < 11:
+            displayio.release_displays()
+        elif supervisor.runtime.display:
+            supervisor.runtime.display.deinit()
+
         if i2c is None:
             i2c = board.I2C()
         if spi is None:
@@ -88,6 +95,9 @@ class MiniTFTFeatherWing:
         self.display = ST7735R(
             display_bus, width=160, height=80, colstart=24, rotation=270, bgr=True
         )
+        # Show the REPL and errors on the FeatherWing's display.
+        if sys.implementation.version[0] >= 11:
+            supervisor.runtime.display = self.display
 
     @property
     def backlight(self):

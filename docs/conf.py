@@ -32,6 +32,7 @@ autodoc_mock_imports = [
     "epaperdisplay",
     "sdcardio",
     "storage",
+    "supervisor",
 ]
 
 intersphinx_mapping = {

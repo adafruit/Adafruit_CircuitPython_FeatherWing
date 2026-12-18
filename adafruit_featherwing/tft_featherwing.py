@@ -16,6 +16,7 @@ Requires:
 * adafruit_stmpe610
 """
 
+import sys
 import time
 
 import board
@@ -38,6 +39,7 @@ except ImportError:
 
 import sdcardio
 import storage
+import supervisor
 
 try:
     from typing import Optional
@@ -62,8 +64,13 @@ class TFTFeatherWing:
         irq_pin: Optional[Pin] = None,
         resistive: Optional[bool] = True,
     ):
+        # Release any display and its resources kept from an earlier run.
+        if sys.implementation.version[0] < 11:
+            displayio.release_displays()
+        elif supervisor.runtime.display:
+            supervisor.runtime.display.deinit()
+
         # Initialize Display Bus
-        displayio.release_displays()
         if spi is None:
             spi = board.SPI()
         if cs_pin is None:

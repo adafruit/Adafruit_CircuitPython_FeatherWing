@@ -20,8 +20,11 @@ Requires:
 __version__ = "0.0.0+auto.0"
 __repo__ = "https://github.com/adafruit/Adafruit_CircuitPython_FeatherWing.git"
 
+import sys
+
 import adafruit_ili9341
 import board
+import supervisor
 
 from adafruit_featherwing.tft_featherwing import TFTFeatherWing
 
@@ -52,6 +55,9 @@ class TFTFeatherWing24(TFTFeatherWing):
         )
         self.display = adafruit_ili9341.ILI9341(self._display_bus, width=320, height=240)
         """Display object for the FeatherWing's screen."""
+        # Show the REPL and errors on the FeatherWing's display.
+        if sys.implementation.version[0] >= 11:
+            supervisor.runtime.display = self.display
 
 
 class TFTFeatherWing24V2(TFTFeatherWing):
@@ -80,3 +86,6 @@ class TFTFeatherWing24V2(TFTFeatherWing):
         )
         self.display = adafruit_ili9341.ILI9341(self._display_bus, width=320, height=240)
         """Display object for the FeatherWing's screen."""
+        # Show the REPL and errors on the FeatherWing's display.
+        if sys.implementation.version[0] >= 11:
+            supervisor.runtime.display = self.display
