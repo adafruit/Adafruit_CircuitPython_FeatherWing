@@ -19,9 +19,12 @@ Requires:
 __version__ = "0.0.0+auto.0"
 __repo__ = "https://github.com/adafruit/Adafruit_CircuitPython_FeatherWing.git"
 
+import sys
+
 import adafruit_ili9341
 import board
 import neopixel
+import supervisor
 from bbq10keyboard import BBQ10Keyboard
 
 from adafruit_featherwing.tft_featherwing import TFTFeatherWing
@@ -58,6 +61,9 @@ class KeyboardFeatherwing(TFTFeatherWing):
             neopixel_pin = board.D11
 
         self.display = adafruit_ili9341.ILI9341(self._display_bus, width=320, height=240)
+        # Show the REPL and errors on the FeatherWing's display.
+        if sys.implementation.version[0] >= 11:
+            supervisor.runtime.display = self.display
         self.neopixel = neopixel.NeoPixel(neopixel_pin, 1)
         """Status NeoPixel."""
         self.keyboard = BBQ10Keyboard(i2c)
