@@ -20,7 +20,10 @@ Requires:
 __version__ = "0.0.0+auto.0"
 __repo__ = "https://github.com/adafruit/Adafruit_CircuitPython_FeatherWing.git"
 
+import sys
+
 import board
+import supervisor
 from adafruit_hx8357 import HX8357
 
 from adafruit_featherwing.tft_featherwing import TFTFeatherWing
@@ -52,6 +55,9 @@ class TFTFeatherWing35(TFTFeatherWing):
         )
         self.display = HX8357(self._display_bus, width=480, height=320)
         """Display object for the FeatherWing's screen."""
+        # Show the REPL and errors on the FeatherWing's display.
+        if sys.implementation.version[0] >= 11:
+            supervisor.runtime.display = self.display
 
 
 class TFTFeatherWing35V2(TFTFeatherWing):
@@ -80,3 +86,6 @@ class TFTFeatherWing35V2(TFTFeatherWing):
         )
         self.display = HX8357(self._display_bus, width=480, height=320)
         """Display object for the FeatherWing's screen."""
+        # Show the REPL and errors on the FeatherWing's display.
+        if sys.implementation.version[0] >= 11:
+            supervisor.runtime.display = self.display
